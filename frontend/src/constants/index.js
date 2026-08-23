@@ -267,7 +267,7 @@ export const manualProjects = [
     id: "project-12",
     title: "Welcome Ceylon Tours",
     category: "Travel & Tourism",
-    image: "/welcomeceylontours.jpg",
+    image: "/welcomeceylontours-mockup.png",
     link: "https://welcomeceylontours.lk",
   },
   {
