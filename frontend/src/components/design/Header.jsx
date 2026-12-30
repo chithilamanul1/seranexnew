@@ -18,6 +18,7 @@ export function Header({ active = 'work', announcement = 'Smart software, built 
     { label: 'Home', href: '/' },
     { label: 'Services', href: '/#services' },
     { label: 'Our Work', href: '/our-work', id: 'work' },
+    { label: 'News', href: '/news', id: 'news' },
     { label: 'About', href: '/#about', id: 'about' },
     { label: 'Contact', href: '/contact', id: 'contact' },
   ];

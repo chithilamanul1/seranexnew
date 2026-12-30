@@ -1,19 +1,30 @@
-# Seranex Lanka - Full Technical & Service Index
+# Seranex Lanka - Full Technical and Service Context
 
-> Complete directory of digital solutions, web design services, custom software engineering, and AI digital workers delivered by Seranex Lanka.
+> Seranex Lanka is a modern software engineering and digital transformation company based in Sri Lanka, delivering web applications, custom enterprise platforms, e-commerce solutions, and AI agents.
 
-## Detailed Offerings
-- [Web Design & Development](https://www.seranex.lk/services): Bespoke UI/UX, responsive frontends in Next.js/React, performance optimization, core web vitals compliance, and CMS integrations.
-- [Custom Software Development](https://www.seranex.lk/services): Scalable enterprise databases, REST/GraphQL APIs, CRM & ERP custom software, operations automation.
-- [AI Digital Staff & Automation](https://www.seranex.lk/services): Autonomous agents for lead capture, customer triage, appointment bookings, and back-office administrative flows.
-- [E-Commerce Platforms](https://www.seranex.lk/services): Full e-commerce development with payment gateways, inventory synchronization, order management, and secure checkout.
+Base URL: https://www.seranex.lk
 
-## Case Studies & Work
-- [Our Work & Portfolio](https://www.seranex.lk/our-work): Featured client implementations including Kapee Tours, Dinidu Gardens, Airport Taxis, Riyon Labs, NovaLink, Mobile Hub, Sri Ganesh Exports, and more.
+## Organization Overview
+Seranex Lanka (Private) Limited operates from Seeduwa, Western Province, Sri Lanka. We serve ambitious startups, SMEs, and established global brands across the UK, Australia, the Middle East, and Sri Lanka.
 
-## Company & Culture
-- [Company Overview](https://www.seranex.lk/company): Company background, leadership vision, operational philosophy, and delivery standards.
-- [Careers at Seranex](https://www.seranex.lk/careers): Open roles in full-stack engineering, AI automation, and UI/UX design.
+## Technical Capabilities
+- **Frontend Engineering**: Next.js, React, Tailwind CSS, TypeScript, progressive web apps, dynamic motion systems.
+- **Backend & Cloud Architecture**: Node.js, Python, Express, REST APIs, GraphQL, microservices, containerized deployments.
+- **Databases**: MongoDB, PostgreSQL, Redis, distributed persistence architectures.
+- **AI Agents & Workflows**: Multi-agent task orchestration, LLM integration, WhatsApp automated agents, autonomous customer support.
 
-## Get in Touch
-- [Contact Page](https://www.seranex.lk/contact): Send project specs, schedule a discovery call, or chat directly via WhatsApp.
+## Core Navigation and Resources
+- [Home Page](https://www.seranex.lk/)
+- [Our Work Portfolio](https://www.seranex.lk/our-work)
+- [Company Information](https://www.seranex.lk/company)
+- [Services Catalog](https://www.seranex.lk/services)
+- [Careers](https://www.seranex.lk/careers)
+- [News & Insights](https://www.seranex.lk/news)
+- [Contact Page](https://www.seranex.lk/contact)
+- [Portfolio API Endpoint](https://www.seranex.lk/api/portfolio)
+- [AI Catalog Manifest](https://www.seranex.lk/ai-catalog.json)
+
+## Contact Information
+- Location: No. 20 A, Amuna Rd, Seeduwa, Sri Lanka
+- Email: info@seranex.lk
+- Phone: +94 72 838 2638

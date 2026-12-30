@@ -1,26 +1,31 @@
 # Seranex Lanka
 
-> Seranex Lanka is a premier web design, custom software development, and AI solutions company based in Sri Lanka. We build high-performance web applications, enterprise software, e-commerce platforms, and AI digital staff for businesses worldwide.
+> Seranex Lanka is a premier web design, custom software development, and AI solutions agency based in Sri Lanka. We build high-performance web applications, enterprise software, e-commerce platforms, and AI digital staff for businesses worldwide.
+
+Base URL: https://www.seranex.lk
 
 Seranex Lanka transforms business workflows through modern web engineering, intelligent AI automation, and conversion-focused digital experiences. Based in Seeduwa, Sri Lanka, our team delivers scalable software solutions designed to reduce manual work and accelerate business growth.
 
 ## Core Services
-- [Web Design & Development](https://www.seranex.lk/services): High-speed, responsive, SEO-optimized business websites and web portals built with modern frameworks.
+
+- [Web Design and Development](https://www.seranex.lk/services): High-speed, responsive, SEO-optimized business websites and web portals built with modern frameworks.
 - [Custom Software Development](https://www.seranex.lk/services): Tailor-made web and mobile software systems built to solve operational bottlenecks and streamline operations.
-- [AI Digital Staff & Automation](https://www.seranex.lk/services): Intelligent AI agents and automated workflows that handle customer support, booking, and administrative tasks 24/7.
+- [AI Digital Staff and Automation](https://www.seranex.lk/services): Intelligent AI agents and automated workflows that handle customer support, booking, and administrative tasks 24/7.
 - [E-Commerce Solutions](https://www.seranex.lk/services): Secure, scalable online stores with local and international payment gateway integrations.
-- [Digital Marketing & SEO](https://www.seranex.lk/services): Search engine optimization, conversion rate optimization, and digital growth campaigns to rank higher on Google.
+- [Digital Marketing and SEO](https://www.seranex.lk/services): Search engine optimization, conversion rate optimization, and digital growth campaigns to rank higher on Google.
 
 ## Key Pages
+
 - [Home](https://www.seranex.lk/): Overview of Seranex Lanka, core capabilities, client statistics, and featured solutions.
-- [Our Work & Portfolio](https://www.seranex.lk/our-work): Case studies and portfolio of completed client projects across travel, e-commerce, hospitality, and corporate industries.
+- [Our Work](https://www.seranex.lk/our-work): Case studies and portfolio of completed client projects across travel, e-commerce, hospitality, and corporate industries.
 - [Company](https://www.seranex.lk/company): About Seranex Lanka, leadership, team culture, values, and client partnerships.
 - [Services](https://www.seranex.lk/services): Detailed breakdown of software engineering, web design, and AI automation offerings.
 - [Careers](https://www.seranex.lk/careers): Open positions, career growth opportunities, and engineering roles at Seranex Lanka.
-- [News & Insights](https://www.seranex.lk/news): Articles, insights, and technological trends on modern web development and AI agent adoption.
-- [Contact Page](https://www.seranex.lk/contact): Project consultation, estimation, and contact details (WhatsApp, phone, and email).
+- [News and Insights](https://www.seranex.lk/news): Articles, insights, and technological trends on modern web development and AI agent adoption.
+- [Contact Page](https://www.seranex.lk/contact): Project consultation, estimation, and direct inquiry channels for new client engagements.
 
 ## Optional
-- [Contact via Phone or WhatsApp](https://wa.me/94728382638): Fast communication channel with Seranex engineering team at +94 72 838 2638.
-- [Direct Inquiries Email](mailto:info@seranex.lk): Send project briefs and RFP inquiries directly to info@seranex.lk.
-- [Physical Address & Location](https://www.seranex.lk/contact): Located at No. 20 A, Amuna Rd, Seeduwa, Western Province, Sri Lanka.
+
+- [Client Portfolio Projects API](https://www.seranex.lk/api/portfolio): Machine-readable JSON list of completed client projects, domain links, and case studies.
+- [AI Discovery Catalog](https://www.seranex.lk/ai-catalog.json): Standard AI capability manifest indexing Seranex services for AI agents.
+- [Full LLM Context](https://www.seranex.lk/llms-full.txt): Complete detailed textual context and service capabilities for AI agents.

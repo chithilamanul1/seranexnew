@@ -7,12 +7,24 @@ import { SiteFooter } from '../../components/design/SiteFooter';
 import { WhatsAppButton } from '../../components/design/WhatsAppButton';
 import { manualProjects } from '../../constants';
 
+const clientNames = [
+  'Sri Ganesh Exports',
+  'Gammalu Ceylon Foods',
+  'Lorry Lanka',
+  'Airport Taxis',
+  'RoadHouse Cafe',
+  'Dinindu Caterers',
+  'Dinindu Gardens',
+  'AB Cloud',
+  'ShopBag',
+];
+
 export default function OurWorkClient() {
   const [projects, setProjects] = useState(manualProjects);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [isLoadingDb, setIsLoadingDb] = useState(false);
 
-  // Fetch MongoDB projects from /api/portfolio
+  // Sync projects from MongoDB
   useEffect(() => {
     let isMounted = true;
     async function fetchFromDb() {
@@ -22,39 +34,44 @@ export default function OurWorkClient() {
         if (res.ok) {
           const dbItems = await res.json();
           if (isMounted && Array.isArray(dbItems) && dbItems.length > 0) {
-            // Normalize MongoDB items
             const normalizedDb = dbItems.map((item, idx) => ({
               id: item._id || item.id || `db-${idx}`,
               title: item.title || item.name || 'Project',
               category: item.category || 'Custom Software',
+              summary: item.summary || item.description || 'Custom software and web platform built by Seranex.',
               image: item.image || '/design/projects/kapeetours.webp',
               link: item.link ? (item.link.startsWith('http') ? item.link : `https://${item.link}`) : '#',
               domain: item.domain || (item.link ? item.link.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'seranex.lk'),
             }));
 
-            // Merge with existing manual projects (avoid duplicate links)
-            const existingLinks = new Set(normalizedDb.map(p => p.link));
-            const filteredManual = manualProjects.filter(p => !existingLinks.has(p.link));
+            const existingLinks = new Set(normalizedDb.map((p) => p.link));
+            const filteredManual = manualProjects.filter((p) => !existingLinks.has(p.link));
             setProjects([...normalizedDb, ...filteredManual]);
           }
         }
       } catch (err) {
-        console.warn('MongoDB portfolio fetch notice: Using local portfolio catalog.', err);
+        console.warn('Using local portfolio catalog.', err);
       } finally {
         if (isMounted) setIsLoadingDb(false);
       }
     }
 
     fetchFromDb();
-    return () => { isMounted = false; };
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Compute categories
-  const categories = ['All', ...Array.from(new Set(projects.map(p => p.category)))];
+  const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
 
-  const filteredProjects = selectedCategory === 'All'
-    ? projects
-    : projects.filter(p => p.category === selectedCategory);
+  const filteredProjects =
+    selectedCategory === 'All'
+      ? projects
+      : projects.filter((p) => p.category === selectedCategory);
+
+  const featured = filteredProjects[0];
+  const rest = filteredProjects.slice(1);
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-ink font-body text-white selection:bg-lilac selection:text-ink">
@@ -64,114 +81,138 @@ export default function OurWorkClient() {
         <main>
           {/* Hero Section */}
           <PageIntro
-            title="Our Work & Case Studies"
-            intro="Explore how Seranex helps ambitious businesses in Sri Lanka and worldwide eliminate operational friction, automate work, and build high-converting digital platforms."
+            title="Our Work"
+            intro="Recently completed projects for businesses across travel, landscaping, transport and technology."
             coil="hero"
           >
             {/* Category Filter Pills */}
-            <div className="flex flex-wrap gap-2 pt-2">
+            <div className="flex flex-wrap gap-2 pt-2" role="group" aria-label="Filter by category">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
+                  aria-pressed={selectedCategory === cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-full px-5 py-2 font-display text-xs sm:text-sm font-medium transition-all duration-200 ${
+                  className={`min-h-11 whitespace-nowrap rounded-full px-5 text-sm font-medium transition-colors duration-150 ease-strong ${
                     selectedCategory === cat
-                      ? 'bg-lilac text-ink shadow-lg shadow-lilac/20 font-semibold'
-                      : 'border border-line bg-white/5 text-mist hover:border-white/40 hover:text-white'
+                      ? 'border border-white bg-white text-ink font-semibold'
+                      : 'border border-white/40 text-white hover:border-white'
                   }`}
                 >
                   {cat}
                 </button>
               ))}
+              {isLoadingDb && (
+                <span className="self-center text-xs text-lilac animate-pulse ml-2">Syncing with MongoDB...</span>
+              )}
             </div>
           </PageIntro>
 
-          {/* Projects Grid */}
-          <section className="py-12 md:py-16">
-            <div className="mb-8 flex items-center justify-between border-b border-line pb-4">
-              <span className="font-display text-sm font-medium text-mist uppercase tracking-wider">
-                Showing {filteredProjects.length} {filteredProjects.length === 1 ? 'Project' : 'Projects'}
+          {/* Featured Top Card */}
+          {featured && (
+            <a
+              href={featured.link}
+              target="_blank"
+              rel="noreferrer"
+              className="group grid gap-6 border-t border-line py-10 lg:grid-cols-[7fr_4fr] lg:gap-12 lg:py-14"
+            >
+              <span className="block overflow-hidden rounded-3xl bg-[#080424] border border-line">
+                <img
+                  src={featured.image}
+                  alt={`${featured.title} - Seranex Lanka`}
+                  width={960}
+                  height={600}
+                  priority="true"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-strong group-hover:scale-105 lg:aspect-[16/10]"
+                />
               </span>
-              {isLoadingDb && (
-                <span className="text-xs text-lilac animate-pulse">Syncing with MongoDB...</span>
-              )}
-            </div>
+              <span className="flex flex-col lg:justify-end">
+                <span className="text-base text-lilac">{featured.category}</span>
+                <span className="mt-2 font-display text-4xl font-semibold tracking-[-0.04em] text-white group-hover:text-lilac transition-colors md:text-6xl">
+                  {featured.title}
+                </span>
+                <span className="mt-4 max-w-md text-lg leading-relaxed text-white/90">
+                  {featured.summary || 'Custom software and web platform built by Seranex.'}
+                </span>
+                <span className="mt-6 flex items-center gap-2 font-display text-sm font-medium text-white group-hover:text-lilac">
+                  {featured.domain}
+                  <svg className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </span>
+              </span>
+            </a>
+          )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-              {filteredProjects.map((project, idx) => (
-                <article
-                  key={project.id || idx}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-line bg-[#080424] p-6 sm:p-8 transition-all duration-300 hover:border-lilac/50 hover:shadow-2xl hover:shadow-lilac/10"
-                >
-                  {/* Card Header */}
-                  <div className="flex items-start justify-between gap-4 mb-6">
-                    <div>
-                      <span className="inline-block rounded-full bg-white/10 px-3 py-1 font-display text-xs font-semibold text-lilac">
-                        {project.category}
-                      </span>
-                      <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight text-white group-hover:text-lilac transition-colors">
-                        {project.title}
-                      </h2>
-                      {project.domain && (
-                        <p className="mt-1 font-mono text-xs text-mist">{project.domain}</p>
-                      )}
-                    </div>
-
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Visit ${project.title}`}
-                      className="grid size-12 shrink-0 place-items-center rounded-full border border-line bg-white/5 text-white transition-all duration-200 group-hover:scale-110 group-hover:bg-lilac group-hover:text-ink group-hover:border-lilac"
-                    >
-                      <svg className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
-                    </a>
-                  </div>
-
-                  {/* Project Mockup Image */}
+          {/* 3-Column Projects Grid */}
+          {rest.length > 0 && (
+            <ul className="grid gap-x-6 gap-y-12 border-t border-line py-10 md:grid-cols-2 lg:grid-cols-3 lg:py-14">
+              {rest.map((project, index) => (
+                <li key={project.id || index} className="flex">
                   <a
                     href={project.link}
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#03001a] border border-line/60"
+                    rel="noreferrer"
+                    className="group flex w-full flex-col"
                   >
-                    <img
-                      src={project.image}
-                      alt={`${project.title} - Website & Software by Seranex Lanka`}
-                      width={720}
-                      height={450}
-                      loading={idx < 4 ? "eager" : "lazy"}
-                      decoding="async"
-                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-strong group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <span className="block overflow-hidden rounded-3xl bg-[#080424] border border-line">
+                      <img
+                        src={project.image}
+                        alt={`${project.title} - Seranex Lanka`}
+                        width={480}
+                        height={360}
+                        loading="lazy"
+                        className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-strong group-hover:scale-105"
+                      />
+                    </span>
+                    <span className="mt-5 text-sm text-lilac">{project.category}</span>
+                    <span className="mt-1 font-display text-2xl md:text-3xl font-semibold tracking-[-0.04em] text-white group-hover:text-lilac transition-colors">
+                      {project.title}
+                    </span>
+                    <span className="mb-5 mt-3 text-base leading-relaxed text-mist">
+                      {project.summary || 'Custom software and web platform built by Seranex.'}
+                    </span>
+                    <span className="mt-auto flex items-center gap-2 font-display text-sm font-medium text-white group-hover:text-lilac">
+                      {project.domain}
+                      <svg className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </span>
                   </a>
-                </article>
+                </li>
               ))}
-            </div>
+            </ul>
+          )}
 
-            {filteredProjects.length === 0 && (
-              <div className="py-24 text-center">
-                <p className="font-display text-lg text-mist">No projects found in this category.</p>
-                <button
-                  type="button"
-                  onClick={() => setSelectedCategory('All')}
-                  className="mt-4 rounded-full border border-line px-6 py-2.5 font-display text-sm text-white hover:bg-white/10"
-                >
-                  View All Projects
-                </button>
-              </div>
-            )}
+          {filteredProjects.length === 0 && (
+            <div className="py-24 text-center">
+              <p className="font-display text-lg text-mist">No projects found in this category.</p>
+              <button
+                type="button"
+                onClick={() => setSelectedCategory('All')}
+                className="mt-4 rounded-full border border-line px-6 py-2.5 font-display text-sm text-white hover:bg-white/10"
+              >
+                View All Projects
+              </button>
+            </div>
+          )}
+
+          {/* Businesses We've Worked With Section */}
+          <section className="border-t border-line py-12 md:py-16">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] md:text-3xl text-white">
+              Businesses we’ve worked with
+            </h2>
+            <ul className="mt-8 grid grid-cols-2 gap-x-6 md:grid-cols-3">
+              {clientNames.map((name) => (
+                <li key={name} className="border-t border-line py-4 text-base text-white/90 md:text-lg">
+                  {name}
+                </li>
+              ))}
+            </ul>
           </section>
 
-          {/* Contact Call to Action */}
-          <ContactCta
-            title="Have a project in mind?"
-            text="Let's build a bespoke digital solution, web app, or AI Digital Staff tailored to your business goals."
-          />
+          {/* Contact CTA */}
+          <ContactCta title="Your project could be next" />
         </main>
 
         <SiteFooter />

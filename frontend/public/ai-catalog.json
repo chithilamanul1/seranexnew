@@ -2,15 +2,29 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "Seranex Lanka",
-    "identifier": "urn:air:seranex.lk:host",
+    "identifier": "seranex.lk",
     "documentationUrl": "https://www.seranex.lk/llms.txt"
   },
   "entries": [
     {
-      "identifier": "urn:air:seranex.lk:server:mcp",
-      "displayName": "Seranex Services Assistant",
+      "identifier": "urn:air:seranex.lk:mcp:portfolio",
+      "displayName": "Seranex Portfolio API",
       "type": "application/mcp-server-card+json",
-      "url": "https://www.seranex.lk/api/portfolio"
+      "url": "https://www.seranex.lk/api/portfolio",
+      "description": "API providing access to Seranex completed client portfolio projects, case studies, categories, and live links.",
+      "tags": [
+        "portfolio",
+        "software",
+        "web-development",
+        "ai-agents",
+        "case-studies"
+      ],
+      "representativeQueries": [
+        "what websites has Seranex built",
+        "show me Seranex client projects",
+        "does Seranex build tourism or transport websites",
+        "Seranex custom software portfolio"
+      ]
     }
   ]
 }
