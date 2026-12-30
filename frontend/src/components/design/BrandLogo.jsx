@@ -34,20 +34,28 @@ export function BrandLogo({
   const [isHoliday, setIsHoliday] = useState(isHolidaySeason());
 
   useEffect(() => {
-    const holidayActive = isHolidaySeason();
-    setIsHoliday(holidayActive);
+    const updateLogoAndFavicon = () => {
+      const active = isHolidaySeason();
+      setIsHoliday(active);
 
-    // Dynamically update browser tab favicon during holiday season
-    if (typeof document !== 'undefined') {
-      const favicons = document.querySelectorAll("link[rel*='icon']");
-      const targetFavicon = holidayActive
-        ? '/design/seranex-christmas-logo.png'
-        : '/favicon.png';
+      if (typeof document !== 'undefined') {
+        const favicons = document.querySelectorAll("link[rel*='icon']");
+        const targetFavicon = active
+          ? '/design/seranex-christmas-logo.png'
+          : '/favicon.png';
 
-      favicons.forEach((fav) => {
-        fav.href = targetFavicon;
-      });
-    }
+        favicons.forEach((fav) => {
+          fav.href = targetFavicon;
+        });
+      }
+    };
+
+    updateLogoAndFavicon();
+
+    // Re-check every 60 seconds so if a tab stays open past midnight on Jan 1 -> Jan 2,
+    // or past midnight on Nov 30 -> Dec 1, it seamlessly updates in real time.
+    const timer = setInterval(updateLogoAndFavicon, 60000);
+    return () => clearInterval(timer);
   }, []);
 
   const logoSrc = isHoliday

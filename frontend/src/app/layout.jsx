@@ -137,6 +137,23 @@ export default function RootLayout({ children }) {
         <meta name="theme-color" content="#00040f" />
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
         <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var d = new Date();
+                  var m = d.getMonth();
+                  var day = d.getDate();
+                  var isHoliday = (m === 11) || (m === 0 && day === 1);
+                  var iconUrl = isHoliday ? '/design/seranex-christmas-logo.png' : '/favicon.png';
+                  var link = document.querySelector("link[rel*='icon']");
+                  if (link) { link.href = iconUrl; }
+                } catch(e) {}
+              })();
+            `,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
