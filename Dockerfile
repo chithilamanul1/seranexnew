@@ -1,27 +1,17 @@
 FROM node:20-alpine AS builder
-
 WORKDIR /app
-
-# Copy package manifests and install dependencies
 COPY frontend/package*.json ./frontend/
-WORKDIR /app/frontend
-RUN npm install
+RUN cd frontend && npm install
+COPY . .
+RUN npm --prefix frontend run build
 
-# Copy source and build static export
-WORKDIR /app
-COPY frontend ./frontend
-WORKDIR /app/frontend
-RUN npm run build
-
-# Production static server
 FROM node:20-alpine AS runner
-
 WORKDIR /app
-RUN npm install -g serve
-
-COPY --from=builder /app/frontend/out ./out
-
+ENV NODE_ENV=production
 ENV PORT=3000
-EXPOSE 3000
+COPY --from=builder /app/frontend/out ./frontend/out
+COPY --from=builder /app/server.js ./server.js
+COPY --from=builder /app/package.json ./package.json
 
-CMD ["serve", "-s", "out", "-l", "3000"]
+EXPOSE 3000
+CMD ["node", "server.js"]
