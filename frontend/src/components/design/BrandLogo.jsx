@@ -41,7 +41,7 @@ export function BrandLogo({
     if (typeof document !== 'undefined') {
       const favicons = document.querySelectorAll("link[rel*='icon']");
       const targetFavicon = holidayActive
-        ? '/design/seranex-mark-christmas.png'
+        ? '/design/seranex-christmas-logo.png'
         : '/favicon.png';
 
       favicons.forEach((fav) => {
@@ -51,7 +51,7 @@ export function BrandLogo({
   }, []);
 
   const logoSrc = isHoliday
-    ? '/design/seranex-mark-christmas.png'
+    ? '/design/seranex-christmas-logo.png'
     : '/design/seranex-mark.webp';
 
   return (
@@ -60,7 +60,7 @@ export function BrandLogo({
       alt={alt}
       width={width}
       height={height}
-      className={`${className} ${isHoliday ? 'scale-[1.2] origin-center' : ''}`}
+      className={`${className} ${isHoliday ? 'scale-[1.3] origin-center -my-1' : ''}`}
       onError={(e) => {
         // Safe fallback to standard mark if seasonal image cannot be fetched
         if (e.currentTarget.src.indexOf('seranex-mark.webp') === -1) {
