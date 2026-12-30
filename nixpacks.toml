@@ -1,0 +1,17 @@
+# Nixpacks configuration for Dokploy
+[phases.setup]
+nixPkgs = ["nodejs_20", "npm"]
+
+[phases.install]
+cmds = [
+  "npm install",
+  "npm --prefix frontend install"
+]
+
+[phases.build]
+cmds = [
+  "npm --prefix frontend run build"
+]
+
+[start]
+cmd = "npx serve -s frontend/out -l ${PORT:-3000}"
