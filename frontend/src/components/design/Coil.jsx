@@ -3,12 +3,12 @@ import React, { useState, useEffect } from 'react';
 
 const shapes = {
   hero: {
-    src: 'https://cdn.magicpatterns.com/patterns/generated-images/679fe8df-046b-4bfd-9b14-506aaab77fcc.jpg',
+    src: '/design/coil-hero.webp',
     width: 1024,
     height: 1024,
   },
   about: {
-    src: 'https://cdn.magicpatterns.com/patterns/generated-images/7bf315cf-8fa1-4110-8999-72dcdf1fc154.jpg',
+    src: '/design/coil-about.webp',
     width: 1200,
     height: 896,
   },
@@ -29,14 +29,16 @@ export function Coil({ shape = 'hero', className = '' }) {
   const rotation = Math.min(24, (scrollY / 2400) * 24);
 
   return (
-    <img
-      src={image.src}
-      width={image.width}
-      height={image.height}
-      alt=""
-      decoding="async"
-      style={{ transform: `rotate(${rotation}deg)` }}
-      className={`pointer-events-none absolute mix-blend-screen h-auto max-w-none select-none brightness-[0.86] saturate-[1.25] will-change-transform transition-transform duration-100 ease-out ${className}`}
-    />
+    <div className={`pointer-events-none absolute mix-blend-screen max-w-none select-none will-change-transform animate-coil-float ${className}`}>
+      <img
+        src={image.src}
+        width={image.width}
+        height={image.height}
+        alt=""
+        decoding="async"
+        style={{ transform: `rotate(${rotation}deg)` }}
+        className="h-auto w-full select-none brightness-[0.88] saturate-[1.25] transition-transform duration-100 ease-out"
+      />
+    </div>
   );
 }

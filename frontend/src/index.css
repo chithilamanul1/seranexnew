@@ -30,6 +30,26 @@
   --card-shadow: 0px 20px 100px -10px rgba(66, 71, 91, 0.1);
 }
 
+@keyframes coil-float {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-16px); }
+}
+
+.animate-coil-float {
+  animation: coil-float 6s ease-in-out infinite alternate;
+}
+
+.reveal-fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1), transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.reveal-fade-up.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 * {
   scroll-behavior: smooth;
 }

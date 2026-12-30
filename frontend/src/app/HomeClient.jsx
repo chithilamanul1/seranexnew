@@ -8,6 +8,7 @@ import { WhatsAppButton } from '../components/design/WhatsAppButton';
 import { Coil } from '../components/design/Coil';
 import { Sparkle } from '../components/design/Sparkle';
 import { CircleLink } from '../components/design/CircleLink';
+import { Reveal } from '../components/design/Reveal';
 
 const stats = [
   { value: '4+', label: 'Years' },
@@ -20,25 +21,25 @@ const serviceCards = [
   {
     name: 'Web Design',
     section: 'web-design',
-    image: 'https://cdn.magicpatterns.com/patterns/generated-images/35c346e0-5149-4e08-834a-e51e48da6b38.jpg',
+    image: '/design/service-web-design.webp',
     focus: '60% 40%',
   },
   {
     name: 'Software',
     section: 'software',
-    image: 'https://cdn.magicpatterns.com/patterns/generated-images/352163c3-61ca-47c2-8434-e706b0850d3d.jpg',
+    image: '/design/service-software.webp',
     focus: '60% 30%',
   },
   {
     name: 'AI Agents',
     section: 'ai-agents',
-    image: 'https://cdn.magicpatterns.com/patterns/generated-images/62328d6a-835d-46b1-a904-343ff1a9bdc6.jpg',
+    image: '/design/service-ai-agents.webp',
     focus: '60% 60%',
   },
   {
     name: 'Digital Marketing',
     section: 'digital-marketing',
-    image: 'https://cdn.magicpatterns.com/patterns/generated-images/be78d4d3-e939-469c-87c8-df26e82a7f55.jpg',
+    image: '/design/service-digital-marketing.webp',
     focus: '50% 60%',
   },
 ];
@@ -50,25 +51,25 @@ const featuredProjects = [
     name: 'Airport Taxis',
     category: 'Travel & Taxi Booking System',
     domain: 'airporttaxis.lk',
-    image: 'https://cdn.magicpatterns.com/patterns/generated-images/b449195d-22f3-4d6f-8533-bb13b3dd7bc3.jpg',
+    image: '/design/project-airporttaxis.webp',
   },
   {
     name: 'Dinidu Gardens',
     category: 'E-commerce Plant & Garden Nursery',
     domain: 'dinidugardens.com',
-    image: 'https://cdn.magicpatterns.com/patterns/generated-images/a6fa465b-f30c-4034-8c88-e9f39003503a.jpg',
+    image: '/design/project-dinidugardens.webp',
   },
   {
     name: 'Kapee Tours',
     category: 'Sri Lanka Inbound Tour Agency',
     domain: 'kapeetours.com',
-    image: 'https://cdn.magicpatterns.com/patterns/generated-images/ec1942d9-1c60-4fb5-ad69-1c9f80b9beba.jpg',
+    image: '/design/project-kapeetours.webp',
   },
   {
     name: 'Riyon Labs',
     category: 'AI Software & Automation Platform',
     domain: 'riyonlabs.com',
-    image: 'https://cdn.magicpatterns.com/patterns/generated-images/59174f83-e028-4ceb-b384-ef313936997b.jpg',
+    image: '/design/project-riyonlabs.webp',
   },
 ];
 
@@ -107,17 +108,16 @@ const processSteps = [
   },
 ];
 
-const clientNames = [
-  'Airport Taxis',
-  'Dinidu Gardens',
-  'Kapee Tours',
-  'Riyon Labs',
-  'AB Cloud',
-  'Dinidu Caterers',
-  'Gammalu',
-  'Roadhouse',
-  'Shopbag',
-  'Sri Ganesh Jewellers',
+const clientLogos = [
+  { name: 'Airport Taxis', logo: '/design/client-airporttaxis.webp' },
+  { name: 'Dinidu Gardens', logo: '/design/client-dinidugardens.webp' },
+  { name: 'Kapee Tours', logo: '/design/client-kapeetours.webp' },
+  { name: 'AB Cloud', logo: '/design/client-abcloud.webp' },
+  { name: 'Dinidu Caterers', logo: '/design/client-diniducaterers.webp' },
+  { name: 'Gammalu', logo: '/design/client-gammalu.webp' },
+  { name: 'Roadhouse', logo: '/design/client-roadhouse.webp' },
+  { name: 'Shopbag', logo: '/design/client-shopbag.webp' },
+  { name: 'Sri Ganesh', logo: '/design/client-sriganesh.webp' },
 ];
 
 const socials = [
@@ -136,11 +136,11 @@ export default function HomeClient() {
         <Header active="home" />
 
         <main>
-          {/* Hero Section */}
+          {/* Hero Section with Floating 3D Coil */}
           <section className="relative pt-24 sm:pt-32 md:pt-20">
             <Coil
               shape="hero"
-              className="motion-safe:animate-coil-float right-[-12%] top-4 w-[64%] sm:w-[52%] md:left-0 md:right-auto md:top-8 md:w-[36%]"
+              className="right-[-12%] top-4 w-[64%] sm:w-[52%] md:left-0 md:right-auto md:top-8 md:w-[36%]"
             />
             <div className="relative md:pl-[9%]">
               <Sparkle className="mb-2 h-5 w-16 md:h-6 md:w-20" />
@@ -196,7 +196,7 @@ export default function HomeClient() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex min-h-10 items-center justify-center rounded-full border border-white/70 px-4 text-sm font-medium leading-none transition-colors duration-150 ease-strong hover:border-lilac hover:bg-lilac hover:text-ink md:min-h-7 md:px-3.5 md:text-[13px]"
+                    className="flex min-h-10 items-center justify-center rounded-full border border-white/70 px-4 text-sm font-medium leading-none transition-all duration-150 ease-strong hover:border-lilac hover:bg-lilac hover:text-ink md:min-h-7 md:px-3.5 md:text-[13px]"
                   >
                     {social.name}
                   </a>
@@ -205,15 +205,15 @@ export default function HomeClient() {
             </ul>
           </div>
 
-          {/* Stats Bar */}
+          {/* Animated Stats Bar */}
           <dl className="grid grid-cols-2 gap-y-8 border-b border-line py-10 md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse gap-1 lg:flex-row-reverse lg:items-baseline lg:justify-end lg:gap-3">
+            {stats.map((stat, idx) => (
+              <Reveal key={stat.label} index={idx} className="flex flex-col-reverse gap-1 lg:flex-row-reverse lg:items-baseline lg:justify-end lg:gap-3">
                 <dt className="text-base text-mist lg:text-lg">{stat.label}</dt>
                 <dd className="font-display text-5xl font-semibold tracking-[-0.04em] lg:text-6xl text-white">
                   {stat.value}
                 </dd>
-              </div>
+              </Reveal>
             ))}
           </dl>
 
@@ -222,21 +222,21 @@ export default function HomeClient() {
             <h2 className="sr-only">Services</h2>
             <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {serviceCards.map((card, index) => (
-                <li key={card.name}>
+                <Reveal as="li" key={card.name} index={index}>
                   <Link
                     href={`/services#${card.section}`}
-                    className="group relative grid aspect-[3/4] grid-rows-[1fr_auto_auto_auto_1fr] justify-items-center overflow-hidden rounded-3xl text-center transition-transform duration-150 ease-strong active:scale-[0.98] lg:aspect-[5/6] border border-line"
+                    className="group relative grid aspect-[3/4] grid-rows-[1fr_auto_auto_auto_1fr] justify-items-center overflow-hidden rounded-3xl text-center transition-transform duration-200 ease-strong hover:-translate-y-1 active:scale-[0.98] lg:aspect-[5/6] border border-line bg-indigo-bar/30"
                   >
                     <img
                       src={card.image}
                       alt={card.name}
                       loading="lazy"
                       decoding="async"
-                      className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-strong group-hover:scale-105"
                       style={{ objectPosition: card.focus }}
                     />
-                    <span className="absolute inset-0 bg-ink/60 transition-opacity duration-200 group-hover:bg-ink/40" />
-                    <span className="absolute inset-0 bg-gradient-to-t from-violet-brand/80 from-10% to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+                    <span className="absolute inset-0 bg-ink/60 transition-opacity duration-300 group-hover:bg-ink/40" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-violet-brand/80 from-10% to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <span className="relative row-start-2 text-base font-medium sm:text-lg text-white/80">
                       0{index + 1}
                     </span>
@@ -250,7 +250,7 @@ export default function HomeClient() {
                       →
                     </span>
                   </Link>
-                </li>
+                </Reveal>
               ))}
             </ul>
             <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-1 sm:gap-x-5 lg:grid-cols-4">
@@ -267,7 +267,7 @@ export default function HomeClient() {
             </ul>
           </section>
 
-          {/* About / Digital Marketing Section */}
+          {/* About / Digital Marketing Section with 3D Coil */}
           <section id="company" className="relative scroll-mt-6 py-20 md:py-28">
             <Coil
               shape="about"
@@ -279,9 +279,9 @@ export default function HomeClient() {
                 All In One <br />
                 Digital Marketing
               </h2>
-              <div className="mt-8 max-w-[21em] font-display text-2xl font-semibold leading-[1.25] tracking-[-0.03em] sm:text-3xl lg:text-[34px] text-lilac">
+              <Reveal className="mt-8 max-w-[21em] font-display text-2xl font-semibold leading-[1.25] tracking-[-0.03em] sm:text-3xl lg:text-[34px] text-lilac">
                 <p>We help people find your brand, then turn casual scrollers into loyal customers.</p>
-              </div>
+              </Reveal>
               <div className="mt-10 flex flex-col items-start gap-10 md:mt-12 md:flex-row md:gap-12">
                 <div className="max-w-[21rem] text-base leading-relaxed text-white/90 md:w-[21rem]">
                   <p>
@@ -294,15 +294,17 @@ export default function HomeClient() {
             </div>
           </section>
 
-          {/* Recently Completed Projects Section */}
+          {/* Recently Completed Projects Section with Hover Preview */}
           <section id="work" className="scroll-mt-6 pb-20 pt-6 md:pb-28 lg:pt-16">
             <h2 className="pb-8 font-display text-lg font-medium text-mist">Recently Completed Projects</h2>
             <ul className="border-b border-line">
               {featuredProjects.map((project, index) => {
                 const isActive = index === activeProject;
                 return (
-                  <li
+                  <Reveal
+                    as="li"
                     key={project.name}
+                    index={index}
                     className={`relative border-t border-line ${isActive ? 'z-10' : ''}`}
                     onMouseEnter={() => setActiveProject(index)}
                     onFocus={() => setActiveProject(index)}
@@ -345,11 +347,11 @@ export default function HomeClient() {
                       height={720}
                       loading="lazy"
                       decoding="async"
-                      className={`pointer-events-none absolute left-[60%] top-1/2 hidden w-60 -translate-y-1/2 rounded-3xl transition-[opacity,transform] duration-200 ease-strong lg:block xl:w-72 shadow-2xl border border-line ${
-                        isActive ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
+                      className={`pointer-events-none absolute left-[60%] top-1/2 hidden w-64 -translate-y-1/2 rounded-3xl transition-all duration-300 ease-strong lg:block xl:w-72 shadow-2xl border border-line ${
+                        isActive ? 'scale-100 opacity-100 translate-y-[-50%]' : 'scale-95 opacity-0 translate-y-[-48%]'
                       }`}
                     />
-                  </li>
+                  </Reveal>
                 );
               })}
             </ul>
@@ -364,15 +366,17 @@ export default function HomeClient() {
             </div>
           </section>
 
-          {/* Process Section */}
+          {/* Process Section with Staggered Reveal */}
           <section className="pb-20 md:pb-28">
             <h2 className="font-display text-[2.5rem] font-semibold leading-[1.1] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
               Our Process
             </h2>
             <ol className="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2 md:mt-14 md:gap-y-12 lg:grid-cols-4">
               {processSteps.map((step, index) => (
-                <li
+                <Reveal
+                  as="li"
                   key={step.title}
+                  index={index}
                   className="grid grid-cols-[3rem_1fr] border-t border-line pt-5 sm:row-span-3 sm:grid-cols-1 sm:grid-rows-subgrid sm:gap-y-0"
                 >
                   <span className="row-span-2 font-display text-xl font-medium text-lilac sm:row-span-1 sm:pb-6 sm:text-2xl">
@@ -382,18 +386,33 @@ export default function HomeClient() {
                     {step.title}
                   </h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-mist lg:pr-4">{step.text}</p>
-                </li>
+                </Reveal>
               ))}
             </ol>
           </section>
 
-          {/* Client Logos / Names */}
-          <section aria-label="Clients" className="border-t border-line py-10">
-            <ul className="flex flex-wrap justify-center gap-x-10 gap-y-4">
-              {clientNames.map((name) => (
-                <li key={name} className="whitespace-nowrap font-display text-lg font-medium text-mist">
-                  {name}
-                </li>
+          {/* Client Logos Grid with Real WebP Logos */}
+          <section aria-label="Clients" className="border-t border-line py-12">
+            <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
+              {clientLogos.map((client, idx) => (
+                <Reveal as="li" key={client.name} index={idx} className="flex items-center justify-center">
+                  <img
+                    src={client.logo}
+                    alt={client.name}
+                    width={140}
+                    height={50}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-9 w-auto max-w-[140px] object-contain opacity-70 grayscale transition-all duration-200 hover:opacity-100 hover:grayscale-0"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                      e.target.nextSibling.style.display = 'inline';
+                    }}
+                  />
+                  <span style={{ display: 'none' }} className="font-display text-lg font-medium text-mist">
+                    {client.name}
+                  </span>
+                </Reveal>
               ))}
             </ul>
           </section>

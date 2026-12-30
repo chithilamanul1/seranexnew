@@ -135,7 +135,7 @@ export default function ServicesClient() {
             <ServiceTitle>Web Design</ServiceTitle>
             <div className="mt-8 grid gap-10 md:mt-14 lg:grid-cols-12 lg:gap-x-5">
               <img
-                src="https://cdn.magicpatterns.com/patterns/generated-images/60f9216f-5647-4d1f-b071-17918de11e01.jpg"
+                src="/design/service-web-design.webp"
                 width={928}
                 height={1152}
                 alt="Web design illustration"
@@ -183,7 +183,7 @@ export default function ServicesClient() {
               <TalkLink service="custom software" />
             </div>
             <img
-              src="https://cdn.magicpatterns.com/patterns/generated-images/52b71c3c-f3f3-4c36-add8-49f5efec6f16.jpg"
+              src="/design/service-software.webp"
               width={928}
               height={1152}
               alt="Custom software interface"
@@ -215,7 +215,7 @@ export default function ServicesClient() {
                 <TalkLink service="AI agents" />
               </div>
               <img
-                src="https://cdn.magicpatterns.com/patterns/generated-images/52ed8acf-c791-4c1c-b1ea-19c4dd0fee96.jpg"
+                src="/design/service-ai-agents.webp"
                 width={928}
                 height={1152}
                 alt="AI agents illustration"

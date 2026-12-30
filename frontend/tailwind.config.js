@@ -31,6 +31,15 @@ export default {
       transitionTimingFunction: {
         strong: "cubic-bezier(0.23, 1, 0.32, 1)",
       },
+      animation: {
+        'coil-float': 'coil-float 6s ease-in-out infinite alternate',
+      },
+      keyframes: {
+        'coil-float': {
+          '0%': { transform: 'translateY(0px)' },
+          '100%': { transform: 'translateY(-16px)' },
+        },
+      },
     },
     screens: {
       xs: "480px",

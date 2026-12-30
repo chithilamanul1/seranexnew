@@ -85,7 +85,7 @@ export default function CompanyClient() {
           <section className="grid gap-10 border-t border-line py-14 md:grid-cols-[5fr_6fr] md:gap-12 md:py-20 lg:gap-20">
             <div className="relative aspect-square overflow-hidden rounded-3xl md:aspect-auto md:min-h-[34rem] lg:min-h-[40rem] bg-indigo-bar border border-line">
               <img
-                src="/assets/owner.jpg"
+                src="/design/chithila-manul.webp"
                 alt="Chithila Manul - Founder & CEO of Seranex Lanka"
                 width={720}
                 height={900}
@@ -93,8 +93,8 @@ export default function CompanyClient() {
                 decoding="async"
                 className="size-full object-cover object-top"
                 onError={(e) => {
-                  e.target.style.display = 'none';
-                  e.target.nextSibling.style.display = 'grid';
+                  e.target.onerror = null;
+                  e.target.src = '/assets/owner.jpg';
                 }}
               />
               <div

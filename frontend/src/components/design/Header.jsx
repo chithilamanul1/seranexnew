@@ -41,10 +41,13 @@ export function Header({ active = 'work', announcement = 'Smart software, built 
         <Link href="/" aria-label="Seranex home" className="justify-self-start flex items-center gap-2.5 group">
           <img
             src="/design/seranex-mark.webp"
-            alt="Seranex"
+            alt="Seranex Logo"
             width={40}
             height={40}
             className="h-9 sm:h-10 w-auto transition-transform group-hover:scale-105"
+            onError={(e) => {
+              e.target.style.display = 'none';
+            }}
           />
           <span className="font-display text-xl sm:text-2xl font-bold tracking-[-0.03em] text-white">
             Seranex
