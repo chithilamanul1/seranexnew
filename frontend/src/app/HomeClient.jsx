@@ -173,8 +173,8 @@ export default function HomeClient() {
                 href="mailto:info@seranex.lk"
                 className="group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-lilac/60 hover:bg-white/[0.08] hover:text-white hover:shadow-[0_4px_20px_rgba(189,147,249,0.2)]"
               >
-                <span className="grid size-6 place-items-center rounded-full bg-lilac/10 text-lilac group-hover:bg-lilac group-hover:text-ink transition-colors">
-                  <svg className="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <span className="grid w-6 h-6 shrink-0 place-items-center rounded-full bg-lilac/10 text-lilac group-hover:bg-lilac group-hover:text-ink transition-colors">
+                  <svg width="14" height="14" className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </span>
@@ -188,9 +188,9 @@ export default function HomeClient() {
                 rel="noreferrer"
                 className="group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-white/[0.08] hover:text-white hover:shadow-[0_4px_20px_rgba(52,211,153,0.2)]"
               >
-                <span className="relative flex size-2.5 items-center justify-center">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+                <span className="relative flex w-2.5 h-2.5 shrink-0 items-center justify-center">
+                  <span className="absolute inline-flex w-full h-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-400" />
                 </span>
                 <span className="font-display">+94 72 838 2638</span>
                 <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-400 border border-emerald-500/20">
@@ -210,7 +210,7 @@ export default function HomeClient() {
                     aria-label={`Seranex on ${social.name}`}
                     className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-white/80 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-lilac/60 hover:bg-white/[0.08] hover:text-white hover:shadow-[0_4px_16px_rgba(189,147,249,0.25)] active:translate-y-0"
                   >
-                    <SocialIcon name={social.name} className="size-3.5 text-mist transition-colors group-hover:text-lilac" />
+                    <SocialIcon name={social.name} className="w-3.5 h-3.5 shrink-0 text-mist transition-colors group-hover:text-lilac" />
                     <span>{social.name}</span>
                     <span className="text-[10px] text-mist transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lilac">
                       ↗

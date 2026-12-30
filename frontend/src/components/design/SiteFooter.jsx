@@ -131,9 +131,9 @@ export function SiteFooter() {
                     rel="noreferrer"
                     className={`${linkClass} group`}
                   >
-                    <SocialIcon name={social.name} className="size-4 text-mist transition-colors group-hover:text-lilac" />
+                    <SocialIcon name={social.name} className="w-4 h-4 shrink-0 text-mist transition-colors group-hover:text-lilac" />
                     <span>{social.name}</span>
-                    <svg className="size-3.5 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg width="14" height="14" className="w-3.5 h-3.5 shrink-0 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
                   </a>
@@ -160,7 +160,7 @@ export function SiteFooter() {
             className={`${legalClass} gap-1.5 cursor-pointer`}
           >
             <span>Back to top</span>
-            <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg width="16" height="16" className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
             </svg>
           </button>

@@ -136,7 +136,7 @@ export default function OurWorkClient() {
                 </span>
                 <span className="mt-6 flex items-center gap-2 font-display text-sm font-medium text-white group-hover:text-lilac">
                   {featured.domain}
-                  <svg className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg width="16" height="16" className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </span>
@@ -174,7 +174,7 @@ export default function OurWorkClient() {
                     </span>
                     <span className="mt-auto flex items-center gap-2 font-display text-sm font-medium text-white group-hover:text-lilac">
                       {project.domain}
-                      <svg className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg width="16" height="16" className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                       </svg>
                     </span>
