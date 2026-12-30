@@ -1,3 +1,5 @@
+scratch/
+scripts/inspect-zips.js
 node_modules
 .next
 out

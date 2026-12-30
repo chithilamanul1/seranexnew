@@ -15,11 +15,11 @@ export function Header({ active = 'work', announcement = 'Smart software, built 
   }, []);
 
   const navLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'Services', href: '/#services' },
+    { label: 'Home', href: '/', id: 'home' },
+    { label: 'Company', href: '/company', id: 'company' },
+    { label: 'Services', href: '/services', id: 'services' },
     { label: 'Our Work', href: '/our-work', id: 'work' },
     { label: 'News', href: '/news', id: 'news' },
-    { label: 'About', href: '/#about', id: 'about' },
     { label: 'Contact', href: '/contact', id: 'contact' },
   ];
 

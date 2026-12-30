@@ -1,0 +1,450 @@
+"use client";
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { Header } from '../components/design/Header';
+import { SiteFooter } from '../components/design/SiteFooter';
+import { ContactCta } from '../components/design/ContactCta';
+import { WhatsAppButton } from '../components/design/WhatsAppButton';
+import { Coil } from '../components/design/Coil';
+import { Sparkle } from '../components/design/Sparkle';
+import { CircleLink } from '../components/design/CircleLink';
+
+const stats = [
+  { value: '4+', label: 'Years' },
+  { value: '20+', label: 'Projects' },
+  { value: '5+', label: 'Partners' },
+  { value: '10+', label: 'Experts' },
+];
+
+const serviceCards = [
+  {
+    name: 'Web Design',
+    section: 'web-design',
+    image: 'https://cdn.magicpatterns.com/patterns/generated-images/35c346e0-5149-4e08-834a-e51e48da6b38.jpg',
+    focus: '60% 40%',
+  },
+  {
+    name: 'Software',
+    section: 'software',
+    image: 'https://cdn.magicpatterns.com/patterns/generated-images/352163c3-61ca-47c2-8434-e706b0850d3d.jpg',
+    focus: '60% 30%',
+  },
+  {
+    name: 'AI Agents',
+    section: 'ai-agents',
+    image: 'https://cdn.magicpatterns.com/patterns/generated-images/62328d6a-835d-46b1-a904-343ff1a9bdc6.jpg',
+    focus: '60% 60%',
+  },
+  {
+    name: 'Digital Marketing',
+    section: 'digital-marketing',
+    image: 'https://cdn.magicpatterns.com/patterns/generated-images/be78d4d3-e939-469c-87c8-df26e82a7f55.jpg',
+    focus: '50% 60%',
+  },
+];
+
+const moreServices = ['AI Automation', 'Graphic Designing', 'Ads', 'And Much More'];
+
+const featuredProjects = [
+  {
+    name: 'Airport Taxis',
+    category: 'Travel & Taxi Booking System',
+    domain: 'airporttaxis.lk',
+    image: 'https://cdn.magicpatterns.com/patterns/generated-images/b449195d-22f3-4d6f-8533-bb13b3dd7bc3.jpg',
+  },
+  {
+    name: 'Dinidu Gardens',
+    category: 'E-commerce Plant & Garden Nursery',
+    domain: 'dinidugardens.com',
+    image: 'https://cdn.magicpatterns.com/patterns/generated-images/a6fa465b-f30c-4034-8c88-e9f39003503a.jpg',
+  },
+  {
+    name: 'Kapee Tours',
+    category: 'Sri Lanka Inbound Tour Agency',
+    domain: 'kapeetours.com',
+    image: 'https://cdn.magicpatterns.com/patterns/generated-images/ec1942d9-1c60-4fb5-ad69-1c9f80b9beba.jpg',
+  },
+  {
+    name: 'Riyon Labs',
+    category: 'AI Software & Automation Platform',
+    domain: 'riyonlabs.com',
+    image: 'https://cdn.magicpatterns.com/patterns/generated-images/59174f83-e028-4ceb-b384-ef313936997b.jpg',
+  },
+];
+
+const processSteps = [
+  {
+    title: 'Job Card Creation',
+    text: 'We initiate the project with a detailed job card outlining deliverables, timelines, and responsibilities.',
+  },
+  {
+    title: 'Information Gathering',
+    text: 'We collaborate with you to understand your brand, goals, audience, and technical requirements.',
+  },
+  {
+    title: 'Sitemap & Scope Approval',
+    text: 'A clear sitemap and list of functional requirements are prepared and approved to define project scope.',
+  },
+  {
+    title: 'UI Design & Approval',
+    text: 'Custom user interface designs are created and reviewed for visual appeal, UX flow, and brand alignment.',
+  },
+  {
+    title: 'Content Write-Up & Approval',
+    text: 'Website content is written or refined to ensure clarity, SEO alignment, and consistency with your brand.',
+  },
+  {
+    title: 'Development & Test Link',
+    text: 'We build the website and provide a test link (UAT) for you to review functionality, layout, and content.',
+  },
+  {
+    title: 'QA Testing & UAT Approval',
+    text: 'Thorough quality assurance testing is conducted across devices and browsers before final approval.',
+  },
+  {
+    title: 'Final Deployment (Go Live)',
+    text: 'Once approved, we launch the site on your live server ensuring everything runs smoothly and securely.',
+  },
+];
+
+const clientNames = [
+  'Airport Taxis',
+  'Dinidu Gardens',
+  'Kapee Tours',
+  'Riyon Labs',
+  'AB Cloud',
+  'Dinidu Caterers',
+  'Gammalu',
+  'Roadhouse',
+  'Shopbag',
+  'Sri Ganesh Jewellers',
+];
+
+const socials = [
+  { name: 'Facebook', href: 'https://www.facebook.com/seranex.lk/' },
+  { name: 'Instagram', href: 'https://www.instagram.com/seranex.lk/' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/seranex-lanka/' },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@seranex.lk' },
+];
+
+export default function HomeClient() {
+  const [activeProject, setActiveProject] = useState(0);
+
+  return (
+    <div id="page-top" className="min-h-screen w-full overflow-x-clip bg-ink font-body text-white">
+      <div className="mx-auto w-full max-w-[1440px] px-5 md:px-10">
+        <Header active="home" />
+
+        <main>
+          {/* Hero Section */}
+          <section className="relative pt-24 sm:pt-32 md:pt-20">
+            <Coil
+              shape="hero"
+              className="motion-safe:animate-coil-float right-[-12%] top-4 w-[64%] sm:w-[52%] md:left-0 md:right-auto md:top-8 md:w-[36%]"
+            />
+            <div className="relative md:pl-[9%]">
+              <Sparkle className="mb-2 h-5 w-16 md:h-6 md:w-20" />
+              <h1 className="font-display text-[10.6vw] font-semibold leading-[1.08] tracking-[-0.045em] md:text-[8.2vw] 2xl:text-[8rem]">
+                <span className="block whitespace-nowrap">Smart Software</span>
+                <span className="block whitespace-nowrap">&amp; AI Agents Built</span>
+                <span className="block whitespace-nowrap md:pl-[14.5vw] 2xl:pl-56 text-lilac">for Your Business.</span>
+              </h1>
+              <div className="mt-6 flex flex-col items-start gap-8 md:mt-5 md:pl-[14.5vw] 2xl:pl-56">
+                <p className="max-w-[30rem] text-base leading-relaxed text-white/90 md:pl-1 md:text-lg">
+                  We build custom software that does the hard work for you. Trusted by top brands to save time, reduce
+                  mistakes, and deliver results fast.
+                </p>
+                <CircleLink
+                  href="/contact"
+                  className="md:absolute md:bottom-20 md:left-[9%] md:size-24 lg:bottom-20 lg:size-32 xl:bottom-24"
+                >
+                  Get Started
+                </CircleLink>
+              </div>
+            </div>
+          </section>
+
+          {/* Contact Bar & Social Pills */}
+          <div className="mt-14 flex flex-col gap-6 border-b border-line pb-10 md:mt-20 md:flex-row md:items-end md:justify-between">
+            <dl className="flex flex-wrap gap-x-8 gap-y-4">
+              <div>
+                <dt className="text-xs text-mist">Email</dt>
+                <dd className="mt-1 font-display text-sm font-medium">
+                  <a href="mailto:info@seranex.lk" className="hover:text-lilac transition-colors">
+                    info@seranex.lk
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-mist">WhatsApp / Phone</dt>
+                <dd className="mt-1 font-display text-sm font-medium">
+                  <a
+                    href="https://wa.me/94728382638"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-lilac transition-colors"
+                  >
+                    +94 72 838 2638
+                  </a>
+                </dd>
+              </div>
+            </dl>
+            <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+              {socials.map((social) => (
+                <li key={social.name}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex min-h-10 items-center justify-center rounded-full border border-white/70 px-4 text-sm font-medium leading-none transition-colors duration-150 ease-strong hover:border-lilac hover:bg-lilac hover:text-ink md:min-h-7 md:px-3.5 md:text-[13px]"
+                  >
+                    {social.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Stats Bar */}
+          <dl className="grid grid-cols-2 gap-y-8 border-b border-line py-10 md:grid-cols-4">
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse gap-1 lg:flex-row-reverse lg:items-baseline lg:justify-end lg:gap-3">
+                <dt className="text-base text-mist lg:text-lg">{stat.label}</dt>
+                <dd className="font-display text-5xl font-semibold tracking-[-0.04em] lg:text-6xl text-white">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* Services Section */}
+          <section id="services" className="scroll-mt-6 border-b border-line py-12 md:py-16">
+            <h2 className="sr-only">Services</h2>
+            <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+              {serviceCards.map((card, index) => (
+                <li key={card.name}>
+                  <Link
+                    href={`/services#${card.section}`}
+                    className="group relative grid aspect-[3/4] grid-rows-[1fr_auto_auto_auto_1fr] justify-items-center overflow-hidden rounded-3xl text-center transition-transform duration-150 ease-strong active:scale-[0.98] lg:aspect-[5/6] border border-line"
+                  >
+                    <img
+                      src={card.image}
+                      alt={card.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      style={{ objectPosition: card.focus }}
+                    />
+                    <span className="absolute inset-0 bg-ink/60 transition-opacity duration-200 group-hover:bg-ink/40" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-violet-brand/80 from-10% to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+                    <span className="relative row-start-2 text-base font-medium sm:text-lg text-white/80">
+                      0{index + 1}
+                    </span>
+                    <span className="relative row-start-3 mt-1 grid h-[2.2em] place-items-center font-display text-[24px] font-semibold leading-[1.1] tracking-[-0.04em] sm:text-3xl lg:text-[32px] xl:text-[38px] text-white">
+                      <span>{card.name}</span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="relative row-start-4 mt-3 text-xl transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-1 sm:gap-x-5 lg:grid-cols-4">
+              {moreServices.map((name) => (
+                <li key={name}>
+                  <Link
+                    href="/services"
+                    className="flex min-h-11 items-center justify-center text-center font-display text-base font-medium text-mist transition-colors duration-150 ease-strong hover:text-white sm:text-lg"
+                  >
+                    {name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* About / Digital Marketing Section */}
+          <section id="company" className="relative scroll-mt-6 py-20 md:py-28">
+            <Coil
+              shape="about"
+              className="bottom-6 right-[-14%] w-[72%] sm:w-[56%] md:bottom-auto md:right-[2%] md:top-60 md:w-[44%] lg:right-[6%] lg:w-[42%] xl:top-64"
+            />
+            <div className="relative md:pl-[8%] xl:pl-[14%]">
+              <Sparkle className="mb-4 h-5 w-16" />
+              <h2 className="font-display text-[2.5rem] font-semibold leading-[1.1] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+                All In One <br />
+                Digital Marketing
+              </h2>
+              <div className="mt-8 max-w-[21em] font-display text-2xl font-semibold leading-[1.25] tracking-[-0.03em] sm:text-3xl lg:text-[34px] text-lilac">
+                <p>We help people find your brand, then turn casual scrollers into loyal customers.</p>
+              </div>
+              <div className="mt-10 flex flex-col items-start gap-10 md:mt-12 md:flex-row md:gap-12">
+                <div className="max-w-[21rem] text-base leading-relaxed text-white/90 md:w-[21rem]">
+                  <p>
+                    Search, social media and paid ads are planned together by one team in Sri Lanka, so your brand shows up
+                    where your customers already are.
+                  </p>
+                </div>
+                <CircleLink href="/company">More About Us</CircleLink>
+              </div>
+            </div>
+          </section>
+
+          {/* Recently Completed Projects Section */}
+          <section id="work" className="scroll-mt-6 pb-20 pt-6 md:pb-28 lg:pt-16">
+            <h2 className="pb-8 font-display text-lg font-medium text-mist">Recently Completed Projects</h2>
+            <ul className="border-b border-line">
+              {featuredProjects.map((project, index) => {
+                const isActive = index === activeProject;
+                return (
+                  <li
+                    key={project.name}
+                    className={`relative border-t border-line ${isActive ? 'z-10' : ''}`}
+                    onMouseEnter={() => setActiveProject(index)}
+                    onFocus={() => setActiveProject(index)}
+                  >
+                    <a
+                      href={`https://${project.domain}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-5 py-7 sm:grid-cols-[180px_1fr_auto] sm:gap-x-8 lg:min-h-36 lg:grid-cols-[200px_1fr_auto] lg:gap-x-4 xl:grid-cols-[260px_1fr_auto] group"
+                    >
+                      <img
+                        src={project.image}
+                        alt={project.name}
+                        width={720}
+                        height={720}
+                        loading="lazy"
+                        decoding="async"
+                        className="col-span-2 aspect-[4/3] w-full rounded-3xl object-cover sm:col-span-1 sm:row-span-2 sm:aspect-square lg:hidden"
+                      />
+                      <span className="order-2 col-span-2 -mt-3 text-[15px] sm:order-none sm:col-span-1 sm:col-start-2 sm:row-start-2 sm:mt-0 sm:self-start lg:col-start-1 lg:row-start-1 lg:self-center">
+                        <span className="block font-display font-medium text-white">{project.category}</span>
+                        <span className="mt-1 block text-mist">{project.domain}</span>
+                      </span>
+                      <span className="font-display text-3xl font-semibold tracking-[-0.04em] sm:col-start-2 sm:row-start-1 sm:self-end sm:text-4xl lg:self-center lg:text-[40px] xl:text-[52px] group-hover:text-lilac transition-colors">
+                        {project.name}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`text-2xl transition-transform duration-200 ease-strong sm:col-start-3 sm:row-start-1 ${
+                          isActive ? 'lg:translate-x-1 text-lilac' : 'text-mist'
+                        }`}
+                      >
+                        →
+                      </span>
+                    </a>
+                    <img
+                      src={project.image}
+                      alt=""
+                      width={720}
+                      height={720}
+                      loading="lazy"
+                      decoding="async"
+                      className={`pointer-events-none absolute left-[60%] top-1/2 hidden w-60 -translate-y-1/2 rounded-3xl transition-[opacity,transform] duration-200 ease-strong lg:block xl:w-72 shadow-2xl border border-line ${
+                        isActive ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
+                      }`}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-8">
+              <Link
+                href="/our-work"
+                className="flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-white px-7 font-display text-sm font-medium transition-colors duration-150 ease-strong hover:bg-white hover:text-ink sm:inline-flex"
+              >
+                View All Our Work
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </section>
+
+          {/* Process Section */}
+          <section className="pb-20 md:pb-28">
+            <h2 className="font-display text-[2.5rem] font-semibold leading-[1.1] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+              Our Process
+            </h2>
+            <ol className="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2 md:mt-14 md:gap-y-12 lg:grid-cols-4">
+              {processSteps.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="grid grid-cols-[3rem_1fr] border-t border-line pt-5 sm:row-span-3 sm:grid-cols-1 sm:grid-rows-subgrid sm:gap-y-0"
+                >
+                  <span className="row-span-2 font-display text-xl font-medium text-lilac sm:row-span-1 sm:pb-6 sm:text-2xl">
+                    {index + 1}
+                  </span>
+                  <h3 className="font-display text-lg font-semibold leading-snug tracking-[-0.02em] xl:text-xl">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-mist lg:pr-4">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* Client Logos / Names */}
+          <section aria-label="Clients" className="border-t border-line py-10">
+            <ul className="flex flex-wrap justify-center gap-x-10 gap-y-4">
+              {clientNames.map((name) => (
+                <li key={name} className="whitespace-nowrap font-display text-lg font-medium text-mist">
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* News & Careers 2-Column Section */}
+          <div className="grid border-t border-line md:grid-cols-2">
+            <section className="scroll-mt-6 border-line py-10 md:py-14 md:pr-10">
+              <Link href="/news" className="group flex items-center justify-between gap-6">
+                <span>
+                  <h2 className="font-display text-3xl font-semibold tracking-[-0.04em] lg:text-4xl group-hover:text-lilac transition-colors">
+                    News
+                  </h2>
+                  <span className="mt-2 block max-w-sm text-base text-mist">
+                    Read the latest from Seranex Lanka.
+                  </span>
+                </span>
+                <span aria-hidden="true" className="text-3xl transition-transform duration-200 group-hover:translate-x-1">
+                  →
+                </span>
+              </Link>
+            </section>
+
+            <section className="scroll-mt-6 border-line py-10 border-t md:border-t-0 md:border-l md:py-14 md:pl-10">
+              <a
+                href="https://www.seranex.lk/careers"
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center justify-between gap-6"
+              >
+                <span>
+                  <h2 className="font-display text-3xl font-semibold tracking-[-0.04em] lg:text-4xl group-hover:text-lilac transition-colors">
+                    Careers
+                  </h2>
+                  <span className="mt-2 block max-w-sm text-base text-mist">
+                    See what it is like to work with us.
+                  </span>
+                </span>
+                <span aria-hidden="true" className="text-3xl transition-transform duration-200 group-hover:translate-x-1">
+                  →
+                </span>
+              </a>
+            </section>
+          </div>
+
+          <ContactCta title="Tell us about your problem" />
+        </main>
+
+        <SiteFooter />
+      </div>
+
+      <WhatsAppButton />
+    </div>
+  );
+}
