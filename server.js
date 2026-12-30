@@ -2,10 +2,19 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-// Port 3000 is reserved for evo api. Default to 3001 or Dokploy's PORT env variable.
-const PORT = parseInt(process.env.PORT || process.env.CONTAINER_PORT || '3001', 10);
 const HOST = '0.0.0.0';
 const OUT_DIR = path.resolve(__dirname, 'frontend/out');
+
+const targetPorts = [
+  parseInt(process.env.PORT || '3001', 10),
+  3001,
+  3000,
+  80,
+  8080,
+];
+
+// Deduplicate and filter valid ports
+const ports = Array.from(new Set(targetPorts.filter((p) => !isNaN(p) && p > 0 && p < 65536)));
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -25,10 +34,16 @@ const MIME_TYPES = {
   '.ttf': 'font/ttf',
 };
 
-const server = http.createServer((req, res) => {
+const requestHandler = (req, res) => {
   // CORS & Security headers
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+
+  // Healthcheck endpoint
+  if (req.url === '/health' || req.url === '/healthz') {
+    res.statusCode = 200;
+    return res.end('OK');
+  }
 
   // Strip query string and decode URL
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
@@ -69,7 +84,7 @@ const server = http.createServer((req, res) => {
 
   res.statusCode = 404;
   res.end('Not Found');
-});
+};
 
 function sendFile(res, file) {
   const ext = path.extname(file).toLowerCase();
@@ -78,6 +93,16 @@ function sendFile(res, file) {
   fs.createReadStream(file).pipe(res);
 }
 
-server.listen(PORT, HOST, () => {
-  console.log(`> Seranex production frontend running on http://${HOST}:${PORT}`);
-});
+// Bind to target ports concurrently so any proxy configuration matches
+let boundCount = 0;
+for (const port of ports) {
+  const srv = http.createServer(requestHandler);
+  srv.on('error', (err) => {
+    // EADDRINUSE or EACCES is non-fatal if at least one port binds
+    console.warn(`[Port ${port}] could not bind (${err.code}). Skipping.`);
+  });
+  srv.listen(port, HOST, () => {
+    boundCount++;
+    console.log(`> Seranex frontend listening on http://${HOST}:${port}`);
+  });
+}

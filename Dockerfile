@@ -8,10 +8,9 @@ RUN npm --prefix frontend run build
 FROM node:20-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
-ENV PORT=3001
 COPY --from=builder /app/frontend/out ./frontend/out
 COPY --from=builder /app/server.js ./server.js
 COPY --from=builder /app/package.json ./package.json
 
-EXPOSE 3001
+EXPOSE 3000 3001 80
 CMD ["node", "server.js"]
