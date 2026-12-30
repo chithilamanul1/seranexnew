@@ -1,4 +1,7 @@
 # Nixpacks configuration for Dokploy
+[variables]
+PORT = "3001"
+
 [phases.setup]
 nixPkgs = ["nodejs_20"]
 

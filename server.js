@@ -2,7 +2,8 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = parseInt(process.env.PORT || '3000', 10);
+// Port 3000 is reserved for evo api. Default to 3001 or Dokploy's PORT env variable.
+const PORT = parseInt(process.env.PORT || process.env.CONTAINER_PORT || '3001', 10);
 const HOST = '0.0.0.0';
 const OUT_DIR = path.resolve(__dirname, 'frontend/out');
 
@@ -78,5 +79,5 @@ function sendFile(res, file) {
 }
 
 server.listen(PORT, HOST, () => {
-  console.log(`> Seranex production server running on http://${HOST}:${PORT}`);
+  console.log(`> Seranex production frontend running on http://${HOST}:${PORT}`);
 });
