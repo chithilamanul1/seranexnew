@@ -46,23 +46,23 @@ const offers = [
 const WhatWeOffer = () => (
     <section className={`${styles.paddingY} flex-col bg-white dark:bg-transparent`}>
         <div className="w-full flex justify-center items-center flex-col mb-16">
-            <h2 className="font-poppins font-light text-[40px] text-lightText dark:text-white leading-[40px]">
+            <p className="font-poppins font-light text-[32px] md:text-[40px] text-lightText dark:text-white leading-[40px]">
                 What We
-            </h2>
-            <h1 className="font-poppins font-black text-[80px] text-lightText dark:text-white leading-[80px] tracking-tighter uppercase">
+            </p>
+            <h2 className="font-poppins font-black text-[60px] md:text-[80px] text-lightText dark:text-white leading-[60px] md:leading-[80px] tracking-tighter uppercase mt-2">
                 Offer
-            </h1>
+            </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
             {offers.map((offer) => (
                 <div key={offer.id} className="flex flex-col items-center text-center group cursor-pointer">
                     <div className="w-[120px] h-[120px] rounded-full bg-gray-100 dark:bg-black-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
-                        <img src={offer.icon} alt={offer.title} className="w-[60%] h-[60%] object-contain opacity-80 group-hover:opacity-100 transition-opacity" />
+                        <img src={offer.icon} alt={offer.title} width="72" height="72" className="w-[60%] h-[60%] object-contain opacity-80 group-hover:opacity-100 transition-opacity" />
                     </div>
-                    <h4 className="font-poppins font-semibold text-[18px] text-lightText dark:text-white max-w-[200px] leading-[24px]">
+                    <h3 className="font-poppins font-semibold text-[18px] text-lightText dark:text-white max-w-[200px] leading-[24px]">
                         {offer.title}
-                    </h4>
+                    </h3>
                 </div>
             ))}
         </div>

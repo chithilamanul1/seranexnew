@@ -1,9 +1,17 @@
-"use client";
 import React from "react";
 import styles from "../../style";
 import { Navbar, Footer } from "../../components";
 import WhatWeOffer from "../../components/WhatWeOffer";
 import WebDevProcess from "../../components/WebDevProcess";
+
+export const metadata = {
+  title: 'Web Design & Software Development Services in Sri Lanka | Seranex Lanka',
+  description:
+    'Explore custom web design, software development, e-commerce platforms, and AI automation solutions in Sri Lanka by Seranex Lanka. Built to scale your business.',
+  alternates: {
+    canonical: 'https://www.seranex.lk/services',
+  },
+};
 
 const Services = () => (
     <div className="w-full overflow-hidden bg-lightBg dark:bg-primary text-lightText dark:text-white min-h-screen flex flex-col justify-between transition-colors duration-300">
@@ -14,7 +22,16 @@ const Services = () => (
         </div>
 
         <div className={`bg-lightBg dark:bg-primary ${styles.paddingX} ${styles.flexStart} flex-grow transition-colors duration-300`}>
-            <div className={`${styles.boxWidth} py-20`}>
+            <div className={`${styles.boxWidth} py-12 md:py-20`}>
+                <div className="text-center max-w-[900px] mx-auto mb-16">
+                    <h1 className="font-poppins font-bold text-[36px] md:text-[52px] text-lightText dark:text-white mb-4 leading-tight">
+                        Web Design &amp; Custom Software Services in <span className="text-gradient">Sri Lanka</span>
+                    </h1>
+                    <p className={`${styles.paragraph} text-lightDimText dark:text-dimWhite`}>
+                        We build high-performance websites, custom web applications, and AI digital staff that reduce operational bottlenecks and accelerate revenue.
+                    </p>
+                </div>
+
                 <WhatWeOffer />
                 <WebDevProcess />
 

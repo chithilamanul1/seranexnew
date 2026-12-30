@@ -12,20 +12,20 @@ const Hero = () => {
         className={`flex-1 ${styles.flexStart} flex-col px-6 sm:px-16 xl:px-0`}
       >
         <div className="flex w-full flex-row items-center justify-between">
-          <h1 className="flex-1 font-poppins text-[52px] font-semibold leading-[75px] text-lightText dark:text-white ss:text-[72px] ss:leading-[100.8px]">
+          <h1 className="flex-1 font-poppins text-[48px] font-semibold leading-[68px] text-lightText dark:text-white ss:text-[68px] ss:leading-[92px]">
             Smart Software <br className="hidden sm:block" />{" "}
             <span className="text-gradient">&amp; AI Agents</span>{" "}
+            <span className="block mt-2 text-[38px] ss:text-[54px] leading-[52px] ss:leading-[72px]">
+              Built for Your Business in Sri Lanka.
+            </span>
           </h1>
           <div className="mr-0 hidden ss:flex md:mr-4">
             <GetStarted />
           </div>
         </div>
 
-        <h1 className="w-full font-poppins text-[52px] font-semibold leading-[75px] text-lightText dark:text-white ss:text-[68px] ss:leading-[100.8px]">
-          Built for Your Business.
-        </h1>
-        <p className={`${styles.paragraph} mt-5 max-w-[470px] text-lightDimText dark:text-dimWhite`}>
-          We build custom software that does the hard work for you. Trusted by top brands to save time, reduce mistakes, and deliver results fast.
+        <p className={`${styles.paragraph} mt-6 max-w-[520px] text-lightDimText dark:text-dimWhite text-[16px] md:text-[18px] leading-relaxed`}>
+          We build custom software, web applications, and intelligent AI digital staff that save time, reduce operational mistakes, and accelerate your business growth.
         </p>
       </div>
 
@@ -33,8 +33,8 @@ const Hero = () => {
         className={`flex flex-1 ${styles.flexCenter} relative my-10 md:my-0`}
       >
         <LottieAnimation
-          url="https://assets2.lottiefiles.com/packages/lf20_kkflmtur.json"
-          className="relative z-[5] w-[100%] h-[100%]"
+          url="/lottie-hero.json"
+          className="relative z-[5] w-full h-full max-w-[520px]"
         />
 
         {/* gradient start */}

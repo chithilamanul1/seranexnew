@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.seranex.lk/sitemap.xml
+Agentmap: https://www.seranex.lk/.well-known/ai-catalog.json

@@ -1,3 +1,4 @@
+"use client";
 import { useState, useEffect } from "react";
 import { logo, logoBlack } from "../assets";
 import { navLinks } from "../constants";
@@ -56,9 +57,9 @@ const Navbar = () => {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-16 flex w-full items-center justify-between">
 
           {/* Logo */}
-          <a href="/" className="flex items-center" aria-label="Home">
-            <img src={logoBlack} alt="seranex" className="h-[40px] md:h-[50px] w-auto object-contain scale-[1.5] md:scale-[1.8] origin-left ml-2 md:ml-6 dark:hidden block" />
-            <img src={logo} alt="seranex" className="h-[40px] md:h-[50px] w-auto object-contain scale-[1.5] md:scale-[1.8] origin-left ml-2 md:ml-6 hidden dark:block" />
+          <a href="/" className="flex items-center" aria-label="Seranex Lanka Home">
+            <img src={logoBlack} alt="Seranex Lanka Logo" width="160" height="50" className="h-[40px] md:h-[50px] w-auto object-contain scale-[1.5] md:scale-[1.8] origin-left ml-2 md:ml-6 dark:hidden block" />
+            <img src={logo} alt="Seranex Lanka Logo" width="160" height="50" className="h-[40px] md:h-[50px] w-auto object-contain scale-[1.5] md:scale-[1.8] origin-left ml-2 md:ml-6 hidden dark:block" />
           </a>
 
           {/* Desktop Links */}

@@ -7,12 +7,12 @@ const RecentProjects = () => {
     return (
         <section className={`${styles.paddingY} flex-col bg-white dark:bg-transparent`}>
             <div className="w-full flex justify-center items-center flex-col mb-16 text-center px-4">
-                <h2 className="font-poppins font-light text-[32px] md:text-[40px] text-lightText dark:text-white leading-[40px] md:leading-[50px]">
+                <p className="font-poppins font-light text-[32px] md:text-[40px] text-lightText dark:text-white leading-[40px] md:leading-[50px]">
                     Recently Completed
-                </h2>
-                <h1 className="font-poppins font-black text-[50px] md:text-[80px] text-lightText dark:text-white leading-[50px] md:leading-[80px] tracking-tighter uppercase mt-2">
+                </p>
+                <h2 className="font-poppins font-black text-[50px] md:text-[80px] text-lightText dark:text-white leading-[50px] md:leading-[80px] tracking-tighter uppercase mt-2">
                     Projects
-                </h1>
+                </h2>
             </div>
 
             <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-10">
@@ -22,8 +22,8 @@ const RecentProjects = () => {
                             {project.title}
                         </h3>
 
-                        <a href={project.link} target="_blank" rel="noreferrer" className="block relative w-full h-[400px] md:h-[500px] rounded-[30px] overflow-hidden shadow-2xl group">
-                            <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="block relative w-full h-[400px] md:h-[500px] rounded-[30px] overflow-hidden shadow-2xl group">
+                            <img src={project.image} alt={`${project.title} - Web development by Seranex Lanka`} width="600" height="450" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
                                 <h4 className="font-poppins font-bold text-white text-[24px] md:text-[30px] mb-2">{project.title}</h4>
                                 <p className="font-poppins text-dimWhite text-[16px] md:text-[18px]">{project.category}</p>

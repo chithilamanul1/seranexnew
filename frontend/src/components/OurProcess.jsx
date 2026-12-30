@@ -54,23 +54,23 @@ const processSteps = [
 const OurProcess = () => (
     <section className={`${styles.paddingY} flex-col bg-white dark:bg-transparent`}>
         <div className="w-full flex justify-center items-center flex-col mb-16">
-            <h2 className="font-poppins font-light text-[40px] text-lightText dark:text-white leading-[40px]">
+            <p className="font-poppins font-light text-[32px] md:text-[40px] text-lightText dark:text-white leading-[40px]">
                 Our
-            </h2>
-            <h1 className="font-poppins font-black text-[80px] text-lightText dark:text-white leading-[80px] tracking-tighter uppercase">
+            </p>
+            <h2 className="font-poppins font-black text-[60px] md:text-[80px] text-lightText dark:text-white leading-[60px] md:leading-[80px] tracking-tighter uppercase mt-2">
                 Process
-            </h1>
+            </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
             {processSteps.map((step) => (
                 <div key={step.id} className="flex flex-col items-center text-center group cursor-pointer">
                     <div className="w-[120px] h-[120px] rounded-full bg-gray-100 dark:bg-black-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
-                        <img src={step.icon} alt={step.title} className="w-[50%] h-[50%] object-contain filter dark:invert-0 invert opacity-80 group-hover:opacity-100 transition-opacity" />
+                        <img src={step.icon} alt={step.title} width="60" height="60" loading="lazy" className="w-[50%] h-[50%] object-contain filter dark:invert-0 invert opacity-80 group-hover:opacity-100 transition-opacity" />
                     </div>
-                    <h4 className="font-poppins font-bold text-[18px] text-lightText dark:text-white mb-3">
+                    <h3 className="font-poppins font-bold text-[18px] text-lightText dark:text-white mb-3">
                         {step.title}
-                    </h4>
+                    </h3>
                     <p className="font-poppins font-normal text-[14px] text-lightDimText dark:text-dimWhite leading-[24px]">
                         {step.content}
                     </p>

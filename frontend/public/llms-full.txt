@@ -1,0 +1,50 @@
+# Seranex Lanka — Full Documentation & Company Context
+
+> Seranex Lanka is a premier web design, custom software development, and AI solutions provider in Sri Lanka.
+
+## Company Overview
+- **Name**: Seranex Lanka
+- **Headquarters**: No. 20 A, Amuna Rd, Seeduwa, Western Province, Sri Lanka
+- **Phone / WhatsApp**: +94 72 838 2638
+- **Email**: info@seranex.lk
+- **Website**: https://www.seranex.lk/
+
+## Core Competencies
+
+### 1. Web Design and Development
+- Responsive, mobile-first design compatible with all modern screens and devices
+- Fast-loading static and dynamic sites built with Next.js, React, and Tailwind CSS
+- Technical search engine optimization (SEO), Core Web Vitals optimization, and semantic HTML
+- Content Management Systems (CMS) and custom administrative dashboards
+
+### 2. Custom Software Development
+- Enterprise web application architecture and cloud-native backends
+- Custom business workflow automation eliminating operational bottlenecks
+- Robust database architectures, scalable RESTful and GraphQL APIs
+- Modern security implementations, authentication, and continuous deployment
+
+### 3. AI Digital Staff & Intelligent Automation
+- 24/7 AI-powered conversational support and booking assistants
+- Automated lead qualification, data entry, and workflow routing
+- Integration with messaging platforms (WhatsApp, Messenger, Web Chat)
+- Custom LLM tooling and Retrieval-Augmented Generation (RAG) for internal business knowledge
+
+### 4. E-Commerce Development
+- Custom online stores tailored for retail, wholesale, and export businesses
+- Integration with payment gateways (Stripe, PayHere, PayPal, local bank gateways)
+- Real-time inventory tracking, order management, and customer notification systems
+
+## Project Portfolio Highlights
+- [Kapee Tours](https://kapeetours.lk): Tour booking and travel management platform in Sri Lanka.
+- [Sri Ganesh Exports](https://sriganeshexport.lk): International B2B export catalog and inquiry portal.
+- [Gammalu Ceylon Foods](https://www.gammalu.lk): E-commerce store for traditional food products.
+- [Airport Taxis](https://airporttaxis.lk): Automated airport transfer and taxi booking service.
+- [Roadhouse Restro & Cafe](https://roadhouse-chi.vercel.app): Restaurant digital presence, menu, and reservation system.
+- [Bamboo Tree Transit Hotel](https://bambootree.vercel.app): Hotel booking and guest management showcase.
+- [Dinidu Gardens](https://dinidugardens.lk): Landscaping and garden design showcase.
+
+## Contact & Inquiries
+For project inquiries, technical consultations, or quotes:
+- Contact Page: https://www.seranex.lk/contact
+- WhatsApp: +94 72 838 2638
+- Email: info@seranex.lk

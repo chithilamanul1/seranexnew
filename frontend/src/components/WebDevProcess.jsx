@@ -73,12 +73,12 @@ const WebDevProcess = () => {
     return (
         <section className={`${styles.paddingY} flex-col bg-white dark:bg-transparent`}>
             <div className="w-full flex justify-center items-center flex-col mb-16 text-center px-4">
-                <h2 className="font-poppins font-light text-[32px] md:text-[40px] text-lightText dark:text-white leading-[40px] md:leading-[50px]">
+                <p className="font-poppins font-light text-[32px] md:text-[40px] text-lightText dark:text-white leading-[40px] md:leading-[50px]">
                     Our Proven
-                </h2>
-                <h1 className="font-poppins font-black text-[50px] md:text-[80px] text-lightText dark:text-white leading-[50px] md:leading-[80px] tracking-tighter uppercase mt-2">
+                </p>
+                <h2 className="font-poppins font-black text-[50px] md:text-[80px] text-lightText dark:text-white leading-[50px] md:leading-[80px] tracking-tighter uppercase mt-2">
                     Process
-                </h1>
+                </h2>
                 <p className={`${styles.paragraph} max-w-[700px] mt-6 text-lightDimText dark:text-dimWhite`}>
                     We don't just write code. We engineer solutions designed to remove operational bottlenecks and drive growth.
                 </p>
