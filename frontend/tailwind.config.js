@@ -7,6 +7,14 @@ export default {
     extend: {
       colors: {
         primary: "#0b001a",
+        ink: "#03001a",
+        "indigo-bar": "#2b2163",
+        "violet-brand": "#6d23e0",
+        lilac: "#b79cff",
+        mist: "#b5b0cc",
+        line: "#2a2742",
+        tile: "#f3f4f6",
+        whatsapp: "#25d366",
         secondary: "#b380ff",
         dimWhite: "rgba(255, 255, 255, 0.7)",
         dimBlue: "rgba(179, 128, 255, 0.1)",
@@ -16,7 +24,12 @@ export default {
         lightBg: "#f9fafb",
       },
       fontFamily: {
-        poppins: ["Outfit", "sans-serif"],
+        poppins: ["Poppins", "Outfit", "sans-serif"],
+        display: ["Poppins", "Outfit", "sans-serif"],
+        body: ["DM Sans", "sans-serif"],
+      },
+      transitionTimingFunction: {
+        strong: "cubic-bezier(0.23, 1, 0.32, 1)",
       },
     },
     screens: {

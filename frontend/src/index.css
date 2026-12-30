@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Poppins:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -15,6 +15,14 @@
 }
 
 :root {
+  --color-ink: #03001a;
+  --color-indigo-bar: #2b2163;
+  --color-violet-brand: #6d23e0;
+  --color-lilac: #b79cff;
+  --color-mist: #b5b0cc;
+  --color-line: #2a2742;
+  --color-tile: #f3f4f6;
+  --color-whatsapp: #25d366;
   --black-gradient: linear-gradient(144.39deg,
       #ffffff -278.56%,
       #6d6d6d -78.47%,

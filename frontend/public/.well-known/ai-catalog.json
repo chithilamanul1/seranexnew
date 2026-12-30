@@ -2,45 +2,15 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "Seranex Lanka",
-    "identifier": "https://www.seranex.lk",
-    "documentationUrl": "https://www.seranex.lk/llms.txt",
-    "logoUrl": "https://www.seranex.lk/favicon.png"
+    "identifier": "urn:air:seranex.lk:host",
+    "documentationUrl": "https://www.seranex.lk/llms.txt"
   },
   "entries": [
     {
-      "identifier": "urn:air:seranex.lk:service:web-development",
-      "displayName": "Web Design & Development",
-      "type": "text/markdown",
-      "url": "https://www.seranex.lk/services",
-      "description": "High-performance custom web design, responsive business websites, and digital platforms in Sri Lanka.",
-      "representativeQueries": [
-        "Web design company in Sri Lanka",
-        "Best website developers in Sri Lanka",
-        "Custom web development services"
-      ]
-    },
-    {
-      "identifier": "urn:air:seranex.lk:service:custom-software",
-      "displayName": "Custom Software & AI Solutions",
-      "type": "text/markdown",
-      "url": "https://www.seranex.lk/services",
-      "description": "Custom enterprise software engineering, AI digital workers, and workflow automation systems.",
-      "representativeQueries": [
-        "Custom software development Sri Lanka",
-        "AI agents and workflow automation",
-        "Business software solutions Sri Lanka"
-      ]
-    },
-    {
-      "identifier": "urn:air:seranex.lk:contact",
-      "displayName": "Seranex Lanka Project Consultation",
-      "type": "text/markdown",
-      "url": "https://www.seranex.lk/contact",
-      "description": "Contact Seranex Lanka for project estimation, consultations, and software development inquiries.",
-      "representativeQueries": [
-        "Contact Seranex Lanka",
-        "Hire website developer in Sri Lanka"
-      ]
+      "identifier": "urn:air:seranex.lk:server:mcp",
+      "displayName": "Seranex Services Assistant",
+      "type": "application/mcp-server-card+json",
+      "url": "https://www.seranex.lk/api/portfolio"
     }
   ]
 }
