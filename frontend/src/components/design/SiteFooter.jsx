@@ -1,6 +1,7 @@
 "use client";
 import React from 'react';
 import Link from 'next/link';
+import { SocialIcon } from './SocialIcon';
 
 const contact = {
   email: 'info@seranex.lk',
@@ -11,10 +12,10 @@ const contact = {
 };
 
 const socials = [
-  { name: 'Instagram', href: 'https://www.instagram.com/' },
-  { name: 'Facebook', href: 'https://www.facebook.com/' },
-  { name: 'Twitter', href: 'https://www.twitter.com/' },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/' },
+  { name: 'Facebook', href: 'https://www.facebook.com/seranex.lk/' },
+  { name: 'Instagram', href: 'https://www.instagram.com/seranex.lk/' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/seranex-lanka/' },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@seranex.lk' },
 ];
 
 const groups = [
@@ -128,10 +129,11 @@ export function SiteFooter() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className={linkClass}
+                    className={`${linkClass} group`}
                   >
+                    <SocialIcon name={social.name} className="size-4 text-mist transition-colors group-hover:text-lilac" />
                     <span>{social.name}</span>
-                    <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="size-3.5 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
                   </a>

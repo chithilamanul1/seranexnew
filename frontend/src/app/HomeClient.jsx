@@ -9,6 +9,7 @@ import { Coil } from '../components/design/Coil';
 import { Sparkle } from '../components/design/Sparkle';
 import { CircleLink } from '../components/design/CircleLink';
 import { Reveal } from '../components/design/Reveal';
+import { SocialIcon } from '../components/design/SocialIcon';
 
 const stats = [
   { value: '4+', label: 'Years' },
@@ -164,41 +165,56 @@ export default function HomeClient() {
             </div>
           </section>
 
-          {/* Contact Bar & Social Pills */}
-          <div className="mt-14 flex flex-col gap-6 border-b border-line pb-10 md:mt-20 md:flex-row md:items-end md:justify-between">
-            <dl className="flex flex-wrap gap-x-8 gap-y-4">
-              <div>
-                <dt className="text-xs text-mist">Email</dt>
-                <dd className="mt-1 font-display text-sm font-medium">
-                  <a href="mailto:info@seranex.lk" className="hover:text-lilac transition-colors">
-                    info@seranex.lk
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs text-mist">WhatsApp / Phone</dt>
-                <dd className="mt-1 font-display text-sm font-medium">
-                  <a
-                    href="https://wa.me/94728382638"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-lilac transition-colors"
-                  >
-                    +94 72 838 2638
-                  </a>
-                </dd>
-              </div>
-            </dl>
-            <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+          {/* Contact Bar & Social Quick-Chips */}
+          <div className="mt-14 flex flex-col gap-6 border-b border-line pb-10 md:mt-20 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              {/* Email Chip */}
+              <a
+                href="mailto:info@seranex.lk"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-lilac/60 hover:bg-white/[0.08] hover:text-white hover:shadow-[0_4px_20px_rgba(189,147,249,0.2)]"
+              >
+                <span className="grid size-6 place-items-center rounded-full bg-lilac/10 text-lilac group-hover:bg-lilac group-hover:text-ink transition-colors">
+                  <svg className="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </span>
+                <span className="font-display">info@seranex.lk</span>
+              </a>
+
+              {/* WhatsApp / Phone Chip */}
+              <a
+                href="https://wa.me/94728382638"
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-white/[0.08] hover:text-white hover:shadow-[0_4px_20px_rgba(52,211,153,0.2)]"
+              >
+                <span className="relative flex size-2.5 items-center justify-center">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+                </span>
+                <span className="font-display">+94 72 838 2638</span>
+                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-400 border border-emerald-500/20">
+                  WhatsApp
+                </span>
+              </a>
+            </div>
+
+            {/* Social Pills with Icons */}
+            <ul className="flex flex-wrap items-center gap-2 sm:gap-2.5">
               {socials.map((social) => (
                 <li key={social.name}>
                   <a
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex min-h-10 items-center justify-center rounded-full border border-white/70 px-4 text-sm font-medium leading-none transition-all duration-150 ease-strong hover:border-lilac hover:bg-lilac hover:text-ink md:min-h-7 md:px-3.5 md:text-[13px]"
+                    aria-label={`Seranex on ${social.name}`}
+                    className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-white/80 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-lilac/60 hover:bg-white/[0.08] hover:text-white hover:shadow-[0_4px_16px_rgba(189,147,249,0.25)] active:translate-y-0"
                   >
-                    {social.name}
+                    <SocialIcon name={social.name} className="size-3.5 text-mist transition-colors group-hover:text-lilac" />
+                    <span>{social.name}</span>
+                    <span className="text-[10px] text-mist transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lilac">
+                      ↗
+                    </span>
                   </a>
                 </li>
               ))}
