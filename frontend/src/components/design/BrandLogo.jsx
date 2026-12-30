@@ -1,0 +1,74 @@
+"use client";
+import React, { useState, useEffect } from 'react';
+
+/**
+ * Determines whether the Christmas cap logo should be active:
+ * - Active from December 1st through December 31st
+ * - Active on January 1st
+ * - Automatically removed on January 2nd each year
+ * - Automatically re-activated on December 1st each year
+ */
+export function isHolidaySeason(date = new Date()) {
+  const month = date.getMonth(); // 0 = January, ..., 11 = December
+  const day = date.getDate();
+
+  // Active December 1st - December 31st
+  if (month === 11) {
+    return true;
+  }
+
+  // Active on January 1st (removed on January 2nd)
+  if (month === 0 && day === 1) {
+    return true;
+  }
+
+  return false;
+}
+
+export function BrandLogo({
+  className = "h-9 sm:h-10 w-auto",
+  alt = "Seranex Logo",
+  width = 40,
+  height = 40,
+}) {
+  const [isHoliday, setIsHoliday] = useState(isHolidaySeason());
+
+  useEffect(() => {
+    const holidayActive = isHolidaySeason();
+    setIsHoliday(holidayActive);
+
+    // Dynamically update browser tab favicon during holiday season
+    if (typeof document !== 'undefined') {
+      const favicons = document.querySelectorAll("link[rel*='icon']");
+      const targetFavicon = holidayActive
+        ? '/design/seranex-mark-christmas.png'
+        : '/favicon.png';
+
+      favicons.forEach((fav) => {
+        fav.href = targetFavicon;
+      });
+    }
+  }, []);
+
+  const logoSrc = isHoliday
+    ? '/design/seranex-mark-christmas.png'
+    : '/design/seranex-mark.webp';
+
+  return (
+    <img
+      src={logoSrc}
+      alt={alt}
+      width={width}
+      height={height}
+      className={className}
+      onError={(e) => {
+        // Safe fallback to standard mark if seasonal image cannot be fetched
+        if (e.currentTarget.src.indexOf('seranex-mark.webp') === -1) {
+          e.currentTarget.src = '/design/seranex-mark.webp';
+        }
+      }}
+    />
+  );
+}
+
+export default BrandLogo;

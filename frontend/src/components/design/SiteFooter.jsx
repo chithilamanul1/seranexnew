@@ -2,6 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { SocialIcon } from './SocialIcon';
+import { BrandLogo } from './BrandLogo';
 
 const contact = {
   email: 'info@seranex.lk',
@@ -85,13 +86,7 @@ export function SiteFooter() {
       <div className="mt-14 grid gap-12 border-t border-line pt-12 md:mt-20 md:pt-14 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="max-w-sm">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <img
-              src="/design/seranex-mark.webp"
-              alt="Seranex"
-              width={40}
-              height={40}
-              className="h-10 w-auto transition-transform group-hover:scale-105"
-            />
+            <BrandLogo className="h-10 w-auto transition-transform group-hover:scale-105" alt="Seranex" />
             <span className="font-display text-2xl font-bold tracking-[-0.03em] text-white">
               Seranex
             </span>

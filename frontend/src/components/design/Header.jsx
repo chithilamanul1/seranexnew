@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { BrandLogo } from './BrandLogo';
 
 export function Header({ active = 'work', announcement = 'Smart software, built in Sri Lanka' }) {
   const [open, setOpen] = useState(false);
@@ -39,16 +40,7 @@ export function Header({ active = 'work', announcement = 'Smart software, built 
       {/* Main navigation */}
       <div className="flex items-center justify-between gap-6 py-5 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <Link href="/" aria-label="Seranex home" className="justify-self-start flex items-center gap-2.5 group">
-          <img
-            src="/design/seranex-mark.webp"
-            alt="Seranex Logo"
-            width={40}
-            height={40}
-            className="h-9 sm:h-10 w-auto transition-transform group-hover:scale-105"
-            onError={(e) => {
-              e.target.style.display = 'none';
-            }}
-          />
+          <BrandLogo className="h-9 sm:h-10 w-auto transition-transform group-hover:scale-105" />
           <span className="font-display text-xl sm:text-2xl font-bold tracking-[-0.03em] text-white">
             Seranex
           </span>
