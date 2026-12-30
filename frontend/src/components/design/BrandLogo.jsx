@@ -60,7 +60,7 @@ export function BrandLogo({
       alt={alt}
       width={width}
       height={height}
-      className={className}
+      className={`${className} ${isHoliday ? 'scale-[1.2] origin-center' : ''}`}
       onError={(e) => {
         // Safe fallback to standard mark if seasonal image cannot be fetched
         if (e.currentTarget.src.indexOf('seranex-mark.webp') === -1) {
