@@ -5,12 +5,11 @@ RUN cd frontend && npm install
 COPY . .
 RUN npm --prefix frontend run build
 
-FROM node:20-alpine AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-COPY --from=builder /app/frontend/out ./frontend/out
-COPY --from=builder /app/server.js ./server.js
-COPY --from=builder /app/package.json ./package.json
+FROM nginx:alpine AS runner
+WORKDIR /usr/share/nginx/html
+RUN rm -rf ./*
+COPY --from=builder /app/frontend/out /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-EXPOSE 3000 3001 80
-CMD ["node", "server.js"]
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
